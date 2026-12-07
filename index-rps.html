@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b1a">
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">RPS</span>
+        <div>
+          <p>Arcade match</p>
+          <h1>Rock Paper Scissors</h1>
+        </div>
+      </div>
+      <button class="icon-button" id="resetBtn" type="button" aria-label="Reset match" title="Reset match">↻</button>
+    </header>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card player-card">
+        <span>You</span>
+        <strong id="playerScore">0</strong>
+      </div>
+      <div class="round-status">
+        <span id="roundLabel">ROUND 1</span>
+        <div class="status-dots" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="score-card cpu-card">
+        <span>CPU</span>
+        <strong id="cpuScore">0</strong>
+      </div>
+    </section>
+
+    <section class="arena" aria-live="polite">
+      <div class="fighter player-fighter">
+        <p>YOUR PICK</p>
+        <div class="pick-display" id="playerPick">
+          <span class="question">?</span>
+        </div>
+      </div>
+
+      <div class="result-center">
+        <span class="versus">VS</span>
+        <h2 id="resultText">Choose your move</h2>
+        <p id="resultSubtext">First to 5 wins</p>
+      </div>
+
+      <div class="fighter cpu-fighter">
+        <p>CPU PICK</p>
+        <div class="pick-display" id="cpuPick">
+          <span class="question">?</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <p class="controls-label">Choose a move</p>
+      <div class="choice-grid">
+        <button class="choice" data-choice="rock" type="button">
+          <span class="choice-icon">✊</span>
+          <span class="choice-name">Rock</span>
+          <kbd>1</kbd>
+        </button>
+        <button class="choice" data-choice="paper" type="button">
+          <span class="choice-icon">✋</span>
+          <span class="choice-name">Paper</span>
+          <kbd>2</kbd>
+        </button>
+        <button class="choice" data-choice="scissors" type="button">
+          <span class="choice-icon">✌️</span>
+          <span class="choice-name">Scissors</span>
+          <kbd>3</kbd>
+        </button>
+      </div>
+    </section>
+
+    <section class="history-panel">
+      <div class="history-title">
+        <span>Match history</span>
+        <button id="clearHistoryBtn" type="button">Clear</button>
+      </div>
+      <div id="history" class="history-empty">No moves yet</div>
+    </section>
+  </main>
+
+  <div id="gameOverlay" class="game-overlay" hidden>
+    <div class="overlay-card">
+      <span id="overlayEmoji">🏆</span>
+      <p>Match complete</p>
+      <h2 id="overlayTitle">You win!</h2>
+      <button id="playAgainBtn" type="button">Play again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

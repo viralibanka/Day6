@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Star Catcher</title>
+  <link rel="stylesheet" href="star-catcher.css">
+</head>
+<body>
+  <canvas id="backgroundStars" aria-hidden="true"></canvas>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-icon">★</div><div><p>NEON ARCADE</p><h1>Star Catcher</h1></div></div>
+      <div class="header-actions">
+        <button id="pauseBtn" class="icon-button" type="button" aria-label="Pause game">Ⅱ</button>
+        <button id="restartBtn" class="icon-button" type="button" aria-label="Restart game">↻</button>
+      </div>
+    </header>
+    <section class="stats-panel">
+      <div class="stat-card"><span class="stat-icon cyan">★</span><div><span>Score</span><strong id="score">0</strong></div></div>
+      <div class="stat-card"><span class="stat-icon pink">♥</span><div><span>Lives</span><strong id="lives">♥ ♥ ♥</strong></div></div>
+      <div class="stat-card"><span class="stat-icon gold">♛</span><div><span>Best</span><strong id="highScore">0</strong></div></div>
+    </section>
+    <section id="gameArea" class="game-area">
+      <div class="grid-floor"></div>
+      <div id="basket" class="basket"><div class="basket-glow"></div><div class="basket-body"><span>◆</span></div></div>
+      <div id="startScreen" class="screen-panel">
+        <div class="screen-star">★</div><p class="eyebrow">COSMIC CHALLENGE</p>
+        <h2>Catch the stars.<br><span>Avoid the bombs.</span></h2>
+        <p class="screen-copy">Move your basket, collect stars, and stay alive as long as you can.</p>
+        <button id="startBtn" class="primary-button" type="button"><span>▶</span> Start Game</button>
+      </div>
+      <div id="pauseScreen" class="screen-panel" hidden>
+        <div class="pause-icon">Ⅱ</div><p class="eyebrow">GAME PAUSED</p><h2>Take a breath</h2>
+        <button id="resumeBtn" class="primary-button" type="button"><span>▶</span> Resume</button>
+      </div>
+      <div id="gameOverScreen" class="screen-panel" hidden>
+        <div class="screen-star danger">✦</div><p class="eyebrow">MISSION ENDED</p><h2>Game Over</h2>
+        <p class="final-score">Final score <strong id="finalScore">0</strong></p>
+        <button id="playAgainBtn" class="primary-button" type="button"><span>↻</span> Play Again</button>
+      </div>
+      <div id="particleLayer" class="particle-layer" aria-hidden="true"></div>
+    </section>
+    <div class="mobile-controls"><button id="leftBtn" type="button" aria-label="Move left">‹</button><button id="rightBtn" type="button" aria-label="Move right">›</button></div>
+    <footer><span><kbd>←</kbd><kbd>→</kbd> Move</span><span><kbd>P</kbd> Pause</span></footer>
+  </main>
+  <script src="star-catcher.js"></script>
+</body>
+</html>
